@@ -4,6 +4,27 @@
   
     
     <entry>
+      <title>Wrong for a Reason - A Maths Detective Game</title>
+      <link href="/2026/12/25/wrong-for-a-reason/"/>
+      <url>/2026/12/25/wrong-for-a-reason/</url>
+      
+        <content type="html"><![CDATA[<p>Look at this answer: 103 − 45 = 158.</p><p>It looks careless, but there is a rule behind it. The student borrowed from the 0, turned it into 9, and stopped there. They will make the same mistake on every question like it.</p><p><strong><a href="/games/wrong-for-a-reason/">Play Wrong for a Reason</a></strong> · free, in the browser, on a computer or a phone</p><p><img src= "/img/loading.gif" data-src="/img/wrong-for-a-reason/1-find.jpg" alt="Lena&#39;s exercise book: two right answers and one wrong one, with four possible rules beside it"></p><h2 id="How-to-Play"><a href="#How-to-Play" class="headerlink" title="How to Play"></a>How to Play</h2><p>Each of the six exercise books belongs to a classmate who follows one wrong rule, exactly and every time.</p><ol><li><strong>Find the rule.</strong> Ask questions and compare the answers with the rules on the cards. The game tells you when a question taught you nothing, and why.</li><li><strong>Predict the next wrong answer.</strong> You have to think like your classmate.</li><li><strong>Change their mind.</strong> Of three examples, only one makes them doubt the rule. One makes them more sure of it.</li></ol><p><img src= "/img/loading.gif" data-src="/img/wrong-for-a-reason/2-doubt.jpg" alt="Marnie is shocked: her rule says that 100 minus 99 is 101"></p><h2 id="For-Teachers"><a href="#For-Teachers" class="headerlink" title="For Teachers"></a>For Teachers</h2><p>The <a href="/games/wrong-for-a-reason/#check">checking page</a> works on real answers. Type in what a student wrote, and it shows which rules would explain it, why a student might believe them, and what to ask next. Nothing you type leaves the page.</p><p><img src= "/img/loading.gif" data-src="/img/wrong-for-a-reason/3-check.jpg" alt="The checking page: two rules would explain the answer 2 over 6 for one half plus one third"></p><h2 id="Under-the-Hood"><a href="#Under-the-Hood" class="headerlink" title="Under the Hood"></a>Under the Hood</h2><ul><li><strong>Every rule is a small function.</strong> To judge a question, the game asks every rule that is still possible for its answer and compares them. The more they disagree, the better the question.</li><li><strong>The classmates are not a chatbot.</strong> There is no language model and no server, so a classmate never forgets the rule or gives it away.</li><li><strong>It was tested with simulated students.</strong> In 5000 cases, choosing the most telling question each time found the rule after 1.5 questions on average. Choosing at random needed 2.1. No real class has tried it yet.</li></ul><p>The idea of questioning a simulated student goes back to BUGGY, a program by John Seely Brown and Richard Burton from 1978. The <a href="/games/wrong-for-a-reason/#about">About page</a> lists where the rules come from.</p><p>The code, drawings and text were made with Claude, an AI model by Anthropic.</p>]]></content>
+      
+      
+      
+        <tags>
+            
+            <tag> projects </tag>
+            
+            <tag> games </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>WatLife - A University of Waterloo Campus Life Game in Your Browser</title>
       <link href="/2026/12/25/watlife/"/>
       <url>/2026/12/25/watlife/</url>
