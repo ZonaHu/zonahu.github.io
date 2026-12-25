@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All Fall Tomorrow</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<p id="loading">Setting up the dominoes…</p>
+<p id="sorry" class="screen" hidden>This game needs WebGL, and this browser does not offer it.</p>
+
+<div id="hud" hidden>
+  <div id="time"><span id="clock">11:00</span><span id="half">PM</span></div>
+  <div id="name"></div>
+  <div id="hand" aria-label="Dominoes in your hand"><b></b><b></b><b></b></div>
+</div>
+<p id="banner" role="status" hidden></p>
+<button id="sound" aria-label="Sound" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+</button>
+
+<section id="title" class="screen" hidden>
+  <h1>All Fall <br>Tomorrow</h1>
+  <p>The record attempt is at dawn.<br>Tonight, you guard the dominoes.</p>
+  <button id="start" class="big">Start the night shift</button>
+  <button id="skip" class="small">Short on time? Play the last night</button>
+</section>
+
+<section id="result" class="screen" hidden>
+  <div class="card">
+    <div id="stars"></div>
+    <h2 id="verdict"></h2>
+    <p id="tally"></p>
+    <p id="record"></p>
+    <button id="next" class="big"></button>
+    <button id="again" class="small">Play this night again</button>
+  </div>
+</section>
+
+<button id="paused" hidden><span>Paused</span>Tap to go on</button>
+<script type="module" src="game.js"></script>
+</body>
+</html>

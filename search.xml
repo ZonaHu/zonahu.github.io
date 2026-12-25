@@ -4,6 +4,50 @@
   
     
     <entry>
+      <title>WatLife - A University of Waterloo Campus Life Game in Your Browser</title>
+      <link href="/2026/12/25/watlife/"/>
+      <url>/2026/12/25/watlife/</url>
+      
+        <content type="html"><![CDATA[<p><strong>WatLife</strong> is a 3D game about being a student at the University of Waterloo. You arrive on the ION, pick a program, move into residence and try to make it to graduation: classes in MC, late nights in DC, co-op applications, and a goose or two.</p><p><strong><a href="https://zonahu.github.io/watlife/en.html">Play in English</a></strong> · <strong><a href="https://zonahu.github.io/watlife/">中文版</a></strong> · <a href="https://github.com/ZonaHu/watlife">Source code</a></p><p>It is free and runs in the browser. There is nothing to install and no account, and your save stays on your own device.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/start.jpg" alt="The WatLife start screen: the campus at night, with three ways to begin"></p><h2 id="What-You-Can-Do"><a href="#What-You-Can-Do" class="headerlink" title="What You Can Do"></a>What You Can Do</h2><p><strong>Live through a degree.</strong> Choose one of eight programs, from Computer Science to Psychology, and follow your timetable through each term.</p><p><strong>Get to class on time.</strong> See the day’s route on the map, then walk it at street level or drive it.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/route.jpg" alt="A map of the walk from UWP to DC for the first class of the day"></p><p><strong>Rank your co-op jobs.</strong> Put the jobs in order from 1 to 10 against the employers’ own rankings. The lowest total matches first, as on WaterlooWorks.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/ranking.jpg" alt="The ranking form: eight co-op jobs with the employer ranking, the pay and a menu for your own ranking"></p><p><strong>Take two co-ops in one summer.</strong> Follow a job in Toronto and a research job on campus side by side, and see where each one leads.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/coop.jpg" alt="Two co-op postings side by side: an industry job in Toronto and a research job on campus"></p><p><strong>Skip ahead ten years.</strong> Make three choices on campus, then find out who you became.</p><p><strong>Just ride around.</strong> <a href="https://zonahu.github.io/watlife/en.html?ride">Explore the campus</a> by bike or on foot, by day, at dusk or at night.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/ride.jpg" alt="A student on a bike in front of Dana Porter Library at dusk"></p><h2 id="Can-You-Make-It-to-Your-Next-Class"><a href="#Can-You-Make-It-to-Your-Next-Class" class="headerlink" title="Can You Make It to Your Next Class?"></a>Can You Make It to Your Next Class?</h2><p>One part is useful even if you never play the game. The <a href="https://zonahu.github.io/watlife/en.html?timetable">timetable checker</a> takes your classes and their buildings, and tells you which gaps you can walk in time, which are tight, and which are too far.</p><p><img src= "/img/loading.gif" data-src="/img/watlife/timetable.jpg" alt="The timetable page: an example Monday with one change of class in time, one tight and one too far, next to a map of the walk"></p><p>Distances follow OpenStreetMap paths and mapped entrances. They are estimates: stairs, lifts, bridges, tunnels and shortcuts through buildings are not counted.</p><h2 id="Under-the-Hood"><a href="#Under-the-Hood" class="headerlink" title="Under the Hood"></a>Under the Hood</h2><ul><li><strong>Plain JavaScript modules, three.js and Vite.</strong> There is no framework and no backend.</li><li><strong>The campus is generated from map data.</strong> 828 buildings, more than 2,000 trees, the ION tracks and the footpaths all come from OpenStreetMap.</li><li><strong>A save is a list of what you did.</strong> Loading one replays your choices from the first day, so the student model has to give the same result every time. It never reads the clock or a random number directly, and it knows nothing about the screen.</li><li><strong>Two languages throughout</strong>, for every building, exam question and co-op posting.</li></ul><h2 id="What-Is-Real-and-What-Is-Not"><a href="#What-Is-Real-and-What-Is-Not" class="headerlink" title="What Is Real and What Is Not"></a>What Is Real and What Is Not</h2><p>The map is real. The people, employers, grades, pay and hiring results are made up, and are not statistics about Waterloo. WatLife is a fan project. It is not affiliated with or endorsed by the University of Waterloo, Grand River Transit, GO Transit or Tim Hortons.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><h2 id="中文简介"><a href="#中文简介" class="headerlink" title="中文简介"></a>中文简介</h2><p>WatLife 是一款在浏览器里玩的非官方滑铁卢大学校园模拟游戏：选专业、住进宿舍、去 MC 上课、去 DC 自习、给 co-op 排序，一路读到毕业，还能跳到十年以后。免费，不用安装，不用注册，存档只留在你自己的浏览器里。</p><ul><li><a href="https://zonahu.github.io/watlife/">开始玩</a></li><li><a href="https://zonahu.github.io/watlife/?timetable">我的课表走得到吗？</a> 填上每节课的时间和教学楼，看课间来不来得及走到下一栋楼。</li></ul><p><img src= "/img/loading.gif" data-src="/img/watlife/start-zh.jpg" alt="WatLife 开始画面：夜晚的校园，三种开始方式"></p><p>Found a bug, or a building that is wrong? <a href="https://github.com/ZonaHu/watlife/issues">Open an issue</a>, in English or Chinese.</p>]]></content>
+      
+      
+      
+        <tags>
+            
+            <tag> projects </tag>
+            
+            <tag> games </tag>
+            
+            <tag> waterloo-se </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>All Fall Tomorrow - Guard the Dominoes Until Dawn</title>
+      <link href="/2026/12/25/all-fall-tomorrow/"/>
+      <url>/2026/12/25/all-fall-tomorrow/</url>
+      
+        <content type="html"><![CDATA[<p>The record attempt is at 6:00 AM. Until then, more than a hundred dominoes are standing in the dark, and you are the only one awake.</p><p><strong><a href="/games/all-fall-tomorrow/">Play All Fall Tomorrow</a></strong> · free, in the browser, with a mouse or by touch</p><p><img src= "/img/loading.gif" data-src="/img/all-fall-tomorrow/1-night.jpg" alt="Night five: a chain is falling, and the cat is reaching for a domino"></p><h2 id="How-to-Play"><a href="#How-to-Play" class="headerlink" title="How to Play"></a>How to Play</h2><p>Trains rattle the dominoes. Moths land on them. The cat has opinions about them. When a chain starts to fall:</p><ol><li><strong>Tap a domino ahead of it</strong> to pull it out and make a gap.</li><li><strong>Swipe along the fallen ones</strong> to stand them up again.</li><li><strong>Tap the gap</strong> to put the last one back. You can hold three.</li></ol><p>The cat pounces on anything that moves, your finger included. Wiggle it on bare floor to lead her away.</p><p>There are five nights, about ten minutes in all. The title screen has a shortcut to the last one.</p><h2 id="If-It-Sounds-Beautiful-You-Are-Losing"><a href="#If-It-Sounds-Beautiful-You-Are-Losing" class="headerlink" title="If It Sounds Beautiful, You Are Losing"></a>If It Sounds Beautiful, You Are Losing</h2><p>Each domino is one note. The chain falls at a steady beat, so an accident at 2 AM plays the opening of a Bach prelude, softly, while your work goes down. At dawn you push the first domino yourself. If you did your job, the whole piece plays, and the faces of the fallen dominoes turn out to be a picture.</p><p><img src= "/img/loading.gif" data-src="/img/all-fall-tomorrow/2-morning.jpg" alt="Morning: every domino has fallen and the faces show a red heart"></p><h2 id="Under-the-Hood"><a href="#Under-the-Hood" class="headerlink" title="Under the Hood"></a>Under the Hood</h2><ul><li><strong>The rules run without a screen.</strong> A test program plays every night many times over, as a careful player and as a careless one, and that is how the difficulty was set.</li><li><strong>There are no image, model or audio files.</strong> The cat, the floor and the light are built in code with three.js, and every sound is synthesised with Web Audio.</li><li><strong>The line is one spiral</strong> wound inside the outline of each picture. A domino gets its colour from the place where its face will land, not from where it stands.</li></ul><h2 id="Credits"><a href="#Credits" class="headerlink" title="Credits"></a>Credits</h2><p>Made with AI: Claude (Anthropic) wrote the code, the rules and the text. The music follows J. S. Bach (BWV 846 and 1007) and the harmony of Pachelbel’s Canon, all in the public domain. Built with <a href="https://threejs.org/">three.js</a>. <a href="/games/all-fall-tomorrow/licences.txt">Licences</a></p>]]></content>
+      
+      
+      
+        <tags>
+            
+            <tag> projects </tag>
+            
+            <tag> games </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Paste Typer - Type Your Clipboard Into Any Web Form</title>
       <link href="/2026/07/08/paste-typer/"/>
       <url>/2026/07/08/paste-typer/</url>
