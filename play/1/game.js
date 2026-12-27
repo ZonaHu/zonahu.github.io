@@ -5,7 +5,9 @@ const ink = "#272542",
 function init() {
   s = { y: 607, fail: 0, win: 0, bad: -1 };
 }
-function hit() {}
+function hit() {
+  if (!s.fail && !s.win) s.tap = true;
+}
 function angle(i) {
   return (i ? PI : 0) + 1.34 * sin((t - (i ? 14.47 : 1.4)) * 1.14);
 }
@@ -24,7 +26,9 @@ function update() {
     }
     return;
   }
-  if (down) s.y -= s.y < 210 ? 3.9 : 1.82;
+  // Remember taps shorter than one simulation tick.
+  if (down || s.tap) s.y -= s.y < 210 ? 3.9 : 1.82;
+  s.tap = false;
   for (let i = 0; i < 2; i++) {
     let y = i ? 296 : 491,
       v = atan2(s.y - y, 132),
@@ -104,7 +108,7 @@ function plant(x, y) {
   }
   pop();
 }
-function paint() {
+function office() {
   bg("#666c9a");
   for (let i = 0; i < 10; i++)
     for (let j = 0; j < 14; j++) {
@@ -123,11 +127,14 @@ function paint() {
   }
   box(198, 7, 144, 125, 6, "#343755", ink, 3);
   box(209, 41, 122, 87, 2, mint, ink);
-  let u = ease((550 - s.y) / 400);
-  for (let i of [-1, 1]) box(i < 0 ? 209 : 270 + 57 * u, 42, 61 - 57 * u, 85, 1, "#b9c7d7", ink);
   txt("18:00", 270, 26, 23, mint);
   for (let y of [216, 407, 605]) for (let x of [98, 442]) desk(x, y, x + y);
   for (let x of [39, 501]) for (let y of [134, 320, 515]) plant(x, y);
+}
+function paint() {
+  backgroundLayer(office);
+  let u = ease((550 - s.y) / 400);
+  for (let i of [-1, 1]) box(i < 0 ? 209 : 270 + 57 * u, 42, 61 - 57 * u, 85, 1, "#b9c7d7", ink);
   for (let i = 0; i < 2; i++) {
     let x = i ? 402 : 138,
       y = i ? 296 : 491,

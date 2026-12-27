@@ -1,6 +1,6 @@
-const c = document.querySelector("canvas"),
-  g = c.getContext("2d", { alpha: false }),
-  { sin, cos, abs, hypot, PI, round, floor, sqrt, min, max, pow, atan2 } = Math,
+const c = document.querySelector("canvas");
+let g = c.getContext("2d", { alpha: false });
+const { sin, cos, abs, hypot, PI, round, floor, sqrt, min, max, pow, atan2 } = Math,
   T = PI * 2,
   W = 540,
   H = 720;
@@ -110,18 +110,22 @@ function press(x, y) {
     return;
   }
   finger = { x, y };
+  dirty = true;
   down = true;
   hit(x, y);
 }
 function drag(x, y) {
+  dirty = true;
   finger = { x, y };
   if (down && typeof move === "function") move(x, y);
 }
 function release() {
+  dirty = true;
   if (down && typeof lift === "function") lift();
   down = false;
 }
 function reset() {
+  dirty = true;
   tick = t = 0;
   s = {};
   fx = [];
@@ -139,6 +143,31 @@ function step() {
   });
   tick++;
   t = tick / 60;
+}
+
+// A single backing surface holds the static layer for this game.
+let layer, layerKey;
+function backgroundLayer(render, key = 0) {
+  if (!layer || layerKey !== key) {
+    if (!layer) {
+      layer = document.createElement("canvas");
+      layer.width = c.width;
+      layer.height = c.height;
+    }
+    const main = g;
+    try {
+      g = layer.getContext("2d", { alpha: false });
+      g.save();
+      g.scale(c.width / W, c.height / H);
+      g.lineJoin = g.lineCap = "round";
+      render();
+      g.restore();
+      layerKey = key;
+    } finally {
+      g = main;
+    }
+  }
+  g.drawImage(layer, 0, 0, W, H);
 }
 function frame() {
   g.setTransform(c.width / 540, 0, 0, c.height / 720, 0, 0);
@@ -186,19 +215,26 @@ document.getElementById("copy").onclick = async () => {
     window.prompt("长按复制游戏链接", address);
   }
 };
-let active = null;
+
+let active = null,
+  bounds,
+  dirty = true;
 function coords(e) {
-  const r = c.getBoundingClientRect();
+  const r = bounds || (bounds = c.getBoundingClientRect());
   return [540 * sat((e.clientX - r.left) / r.width), 720 * sat((e.clientY - r.top) / r.height)];
 }
 c.onpointerdown = (e) => {
   if (active !== null || e.button !== 0) return;
   active = e.pointerId;
+  bounds = c.getBoundingClientRect();
   c.setPointerCapture(active);
   press(...coords(e));
 };
 c.onpointermove = (e) => {
-  if (active === e.pointerId && down) drag(...coords(e));
+  if (active !== e.pointerId || !down) return;
+  // Use the latest sample for controls, but preserve the path for drawing.
+  if (typeof traceStroke === "function") traceStroke(e, coords);
+  drag(...coords(e));
 };
 c.onpointerup =
   c.onpointercancel =
@@ -206,8 +242,19 @@ c.onpointerup =
     (e) => {
       if (active !== e.pointerId) return;
       active = null;
+      if (down && e.type === "pointerup") {
+        const [x, y] = coords(e);
+        if (x !== finger.x || y !== finger.y) drag(x, y);
+      }
       release();
     };
+window.addEventListener(
+  "scroll",
+  () => {
+    bounds = null;
+  },
+  { passive: true },
+);
 c.oncontextmenu = (e) => e.preventDefault();
 document.getElementById("replay").onclick = () => {
   active = null;
@@ -222,31 +269,37 @@ window.addEventListener("pagehide", suspend);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) suspend();
 });
+
 function sizeCanvas() {
-  const scale = Math.min(
-    2,
-    Math.max(
-      1,
-      Math.ceil((c.getBoundingClientRect().width * (window.devicePixelRatio || 1)) / 540),
-    ),
-  );
-  c.width = 540 * scale;
-  c.height = 720 * scale;
+  bounds = null;
+  const width = c.getBoundingClientRect().width;
+  // Do not round a fractional pixel ratio up to a full 1080 x 1440 frame.
+  const w = 3 * Math.round(min(810, max(540, width * min(devicePixelRatio || 1, 2))) / 3);
+  if (w !== c.width) {
+    c.width = w;
+    c.height = (w * 4) / 3;
+    layer = null;
+    dirty = true;
+  }
 }
 window.addEventListener("resize", sizeCanvas);
 sizeCanvas();
 reset();
-let last = performance.now(),
+const stepMs = 1000 / 60;
+let last = null,
   elapsed = 0;
 function run(now) {
-  elapsed += max(0, min(now - last, 100));
+  // Keep 60 Hz simulation separate from input. A rounded rAF timestamp
+  // just below 16.67 ms must not defer a pointer change for a second frame.
+  const dt = last === null ? 0 : max(0, min(now - last, 100));
   last = now;
-  if (elapsed >= 1000 / 60) {
-    while (elapsed >= 1000 / 60) {
-      step();
-      elapsed -= 1000 / 60;
-    }
+  elapsed += dt;
+  const steps = floor((elapsed + stepMs / 2) / stepMs);
+  elapsed -= steps * stepMs;
+  for (let i = 0; i < steps; i++) step();
+  if (dirty || (steps && (typeof moving !== "function" || moving() || fx.length))) {
     frame();
+    dirty = false;
   }
   requestAnimationFrame(run);
 }

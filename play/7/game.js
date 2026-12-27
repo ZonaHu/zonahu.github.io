@@ -18,6 +18,9 @@ function init() {
 }
 function hit(x, y) {
   move(x, y);
+}
+function paint() {
+  backgroundLayer(board, s.blocks.length);
   if (!s.balls.length && !s.win) s.balls.push({ x: s.p, y: 594, vx: 2.7, vy: -5.95, tail: [] });
 }
 function move(x) {
@@ -29,12 +32,21 @@ function update() {
     s.win++;
     return;
   }
-  if (tick % 2) return;
+  // Split travel across both ticks, keeping the original collision timing.
+  if (tick % 2) {
+    for (const b of s.balls) {
+      b.x += b.vx * 0.5;
+      b.y += b.vy * 0.5;
+      b.half = true;
+    }
+    return;
+  }
   for (let b of [...s.balls]) {
-    b.tail.unshift([b.x, b.y]);
+    b.tail.unshift([b.x - (b.half ? b.vx * 0.5 : 0), b.y - (b.half ? b.vy * 0.5 : 0)]);
     b.tail.length = min(14, b.tail.length);
-    b.x += b.vx;
-    b.y += b.vy;
+    b.x += b.vx * (b.half ? 0.5 : 1);
+    b.y += b.vy * (b.half ? 0.5 : 1);
+    b.half = false;
     if (b.x < 27 || b.x > 513) {
       b.x = max(27, min(513, b.x));
       b.vx *= -1;
@@ -72,7 +84,7 @@ function moon(x, y, r) {
   dot(x, y, r, white);
   dot(x + r * 0.46, y - r * 0.43, 0.84 * r, ink);
 }
-function paint() {
+function board() {
   bg(grad(0, 720, "#121032", "#292056", "#11142f"));
   for (let i = 0; i < 70; i++)
     star(540 * rng(i), 720 * rng(i + 80), 1 + 2 * rng(i + 52), "#595496");

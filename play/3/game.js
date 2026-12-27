@@ -150,7 +150,10 @@ function cat(u) {
   pop();
   pop();
 }
-function paint() {
+function moving() {
+  return s.cat > 0 || fx.length > 0 || !!s.repaint;
+}
+function suitcase() {
   bg("#f2dbc0");
   for (let j = -4; j < 10; j++) line(j * 108, 0, 315 + j * 108, 720, "#e5c6a6", 3);
   box(16, 436, 508, 255, 52, "#e4be9d");
@@ -164,6 +167,10 @@ function paint() {
   for (let i = 0; i < 12; i++)
     box(73 + (i % 4) * 100, 119 + floor(i / 4) * 100, 94, 94, 14, "#91c5b4");
   for (let d of [-1, 1]) box(270 + d * 146 - 22, 69, 44, 34, 6, "#e3ac5e", ink, 3);
+}
+function paint() {
+  backgroundLayer(suitcase);
+  s.repaint = fx.length > 0;
   for (let i of [...[0, 1, 2, 3, 4, 5].filter((i) => i !== s.sel), s.sel]) {
     if (i < 0) continue;
     let p = s.p[i];

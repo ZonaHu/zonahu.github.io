@@ -32,7 +32,7 @@ function hit(x, y) {
   }
 }
 function update() {
-  s.display = mix(s.display, s.p, 0.116);
+  s.display = mix(s.display, s.p, 0.32);
   if (s.paid) {
     if (++s.paid === 71) ended = true;
   }

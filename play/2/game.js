@@ -3,15 +3,15 @@ const ink = "#662e2b",
   gold = "#ffbf37",
   tom = "#e44731";
 function init() {
-  s = { a: -300, x: 0, k: -1, won: [], items: [0, 1, 2, 3, 4] };
+  s = { a: -300, x: 270 + 179 * sin(-11 * 0.026), k: -1, won: [], items: [0, 1, 2, 3, 4] };
 }
 function hit() {
-  if (tick - s.a > 218 && s.won.length < 4) s.a = tick;
+  if ((tick - s.a) * 2 > 218 && s.won.length < 4) s.a = tick;
 }
 function update() {
-  let a = tick - s.a;
+  let a = (tick - s.a) * 2;
   if (a > 218) s.x = 270 + 179 * sin((tick - 11) * 0.026);
-  if (a === 57) {
+  if (a === 58) {
     let best = 45;
     for (let k of s.items) {
       let d = abs(s.x - (94 + 88 * k));
@@ -69,7 +69,7 @@ function food(k, x, y, z = 1, a = 0) {
   }
   pop();
 }
-function paint() {
+function kitchen() {
   bg("#ffd99d");
   for (let i = 0; i < 10; i++) {
     box(i * 62, 0, 30, 720, 0, "#ff966644");
@@ -77,12 +77,15 @@ function paint() {
   }
   box(12, 14, 516, 570, 38, "#efe3ab", ink, 5);
   box(25, 27, 490, 523, 25, grad(0, 380, "#ffb871", "#fff2cb"), ink, 3);
+}
+function paint() {
+  backgroundLayer(kitchen);
   for (let i = 0; i < 5; i++) {
     tr(80 + i * 93, 260 + sin(t * 3 + i) * 13);
     for (let j = 0; j < 17; j++) dot(8 * sin(t * 4 + j * 0.3), -j * 5, 7, "#fff9dc6a");
     pop();
   }
-  let a = tick - s.a,
+  let a = (tick - s.a) * 2,
     X = mix(
       s.x,
       90 + 120 * min(3, s.won.length - (a >= 164 ? 1 : 0)),
@@ -90,7 +93,7 @@ function paint() {
     ),
     Y =
       158 +
-      172 * (ease(a / 43) - ease((a - 55) / 47)) +
+      172 * (min(1, a / 43) - ease((a - 55) / 47)) +
       338 * (ease((a - 134) / 30) - ease((a - 166) / 42)),
     gap = 44 - 20 * (ease((a - 39) / 19) - ease((a - 153) / 13));
   if (a > 218) X = s.x;

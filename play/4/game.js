@@ -27,7 +27,7 @@ function lift() {
   }
 }
 function update() {
-  s.m++;
+  s.m += s.mode === 1 || s.mode === 3 ? 2 : 1;
   if (s.mode === 1 && s.m >= 107) {
     s.ok = s.x >= 102 && s.x <= 438 && s.y >= 103;
     s.mode = s.ok ? 4 : 2;
@@ -46,7 +46,7 @@ function update() {
   }
 }
 function paint() {
-  let u = s.mode === 0 ? 0 : s.mode === 1 ? s.m / 107 : s.mode === 3 ? 1 - ease(s.m / 84) : 1,
+  let u = s.mode === 0 ? 0 : s.mode === 1 ? sat(s.m / 107) : s.mode === 3 ? 1 - ease(s.m / 84) : 1,
     v =
       s.mode === 0
         ? 0
@@ -59,20 +59,8 @@ function paint() {
               : 1;
   tr(270, 326, 0, 1 + 0.99 * v);
   g.translate(-mix(270, s.x, v), -mix(326, s.y, v));
-  box(-540, -720, 1620, 2160, 0, "#186557");
-  for (let j = 0; j < 15; j++) box(0, 52 * j, 540, 26, 0, "#144a411a");
-  box(59, 106, 422, 468, 1, "#6db082");
-  for (let j = 0; j < 6; j++) box(59, 106 + 78 * j, 422, 39, 0, "#5da173");
-  for (let i = 0; i < 520; i++) dot(rng(i) * 540, rng(i + 321) * 720, 0.9, "#fffaac32");
-  for (let x of [59, 105, 435, 481]) line(x, 106, x, 574, iv, 4);
-  for (let y of [106, 574]) line(59, y, 481, y, iv, 4);
-  for (let y of [214, 466]) line(105, y, 435, y, iv, 3);
-  line(270, 214, 270, 466, iv, 3);
-  for (let j = 0; j < 2; j++) line(270, 106 + 468 * j, 270, 114 + j * 452, iv, 3);
-  for (let i = 0; i < 48; i++) line(35 + i * 10, 325, 35 + i * 10, 352, "#143e3c", 1);
-  for (let j = 0; j < 4; j++) line(35, 325 + 9 * j, 505, 325 + 9 * j, ink, 1);
-  for (let x of [35, 505]) line(x, 318, x, 356, ink, 8);
-  line(35, 323, 505, 323, iv, 4);
+  if (v > 0) box(-540, -720, 1620, 2160, 0, "#186557");
+  backgroundLayer(court);
   for (let [x, y] of s.history) {
     g.setLineDash([5, 9]);
     line(270, 554, x, y, "#ffd7ac", 2);
@@ -126,4 +114,21 @@ function paint() {
       let y = ((i * 235 + tick * 22) % 900) - 130;
       line(rng(i) * 540, y, rng(i) * 540, y + 105, "#eeffcb66", 3);
     }
+}
+
+function court() {
+  box(-540, -720, 1620, 2160, 0, "#186557");
+  for (let j = 0; j < 15; j++) box(0, 52 * j, 540, 26, 0, "#144a411a");
+  box(59, 106, 422, 468, 1, "#6db082");
+  for (let j = 0; j < 6; j++) box(59, 106 + 78 * j, 422, 39, 0, "#5da173");
+  for (let i = 0; i < 520; i++) dot(rng(i) * 540, rng(i + 321) * 720, 0.9, "#fffaac32");
+  for (let x of [59, 105, 435, 481]) line(x, 106, x, 574, iv, 4);
+  for (let y of [106, 574]) line(59, y, 481, y, iv, 4);
+  for (let y of [214, 466]) line(105, y, 435, y, iv, 3);
+  line(270, 214, 270, 466, iv, 3);
+  for (let j = 0; j < 2; j++) line(270, 106 + 468 * j, 270, 114 + j * 452, iv, 3);
+  for (let i = 0; i < 48; i++) line(35 + i * 10, 325, 35 + i * 10, 352, "#143e3c", 1);
+  for (let j = 0; j < 4; j++) line(35, 325 + 9 * j, 505, 325 + 9 * j, ink, 1);
+  for (let x of [35, 505]) line(x, 318, x, 356, ink, 8);
+  line(35, 323, 505, 323, iv, 4);
 }
