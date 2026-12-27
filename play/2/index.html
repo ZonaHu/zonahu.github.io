@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf6e8" />
+    <title>火锅娃娃机 · 面包游戏厅</title>
+    <meta name="description" content="等筷子移到想吃的菜上方，点一下落筷。装满四只碟子就过关。" />
+    <link rel="canonical" href="https://zonahu.github.io/play/2/" />
+    <link rel="icon" href="../bread.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="火锅娃娃机 · 面包游戏厅" />
+    <meta property="og:url" content="https://zonahu.github.io/play/2/" />
+    <meta
+      property="og:description"
+      content="等筷子移到想吃的菜上方，点一下落筷。装满四只碟子就过关。"
+    />
+    <meta property="og:image" content="https://zonahu.github.io/play/2/cover.jpg" />
+    <link rel="stylesheet" href="../arcade.css" />
+  </head>
+  <body class="cabinet">
+    <main class="game">
+      <header>
+        <a class="back" href="../"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M14 5l-7 7 7 7" /></svg
+          >游戏厅</a
+        >
+        <h1>火锅娃娃机</h1>
+        <button
+          id="music"
+          type="button"
+          class="btn tool"
+          aria-label="背景音乐"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 17.5a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0V6l12-3v12a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"
+            />
+          </svg>
+        </button>
+      </header>
+      <canvas width="1080" height="1440" aria-label="火锅娃娃机" aria-describedby="how"></canvas>
+      <p id="how" class="tip">等筷子移到想吃的菜上方，点一下落筷。装满四只碟子就过关。</p>
+      <nav>
+        <button type="button" class="btn" id="replay">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg
+          >重玩</button
+        ><button type="button" class="btn" id="copy">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 8h12v13H8zM4 16V3h11" /></svg
+          >复制链接</button
+        ><a class="btn next" href="../3/"
+          >下一款
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+        ></a>
+      </nav>
+      <div role="status" class="notice"></div>
+      <audio loop preload="none" src="music.mp3"></audio>
+    </main>
+    <script src="game.js"></script>
+    <script src="../engine.js"></script>
+  </body>
+</html>
