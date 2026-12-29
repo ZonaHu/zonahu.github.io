@@ -4,6 +4,27 @@
   
     
     <entry>
+      <title>Ten Midnights - Chase New Year Around the World</title>
+      <link href="/2026/12/29/ten-midnights/"/>
+      <url>/2026/12/29/ten-midnights/</url>
+      
+        <content type="html"><![CDATA[<p>New Year does not happen once. It takes more than a day to go around the world, and every time it starts with the same ten seconds.</p><p><strong><a href="/games/ten-midnights/">Play Ten Midnights</a></strong> · free, in the browser, with a finger or a mouse, best with sound on</p><p><img src= "/img/loading.gif" data-src="/img/ten-midnights/1-midnight.jpg" alt="Tokyo: fireworks being linked by colour. Paris: a ring closes on a firework to tap. Bangkok: the finale, with lanterns"></p><h2 id="How-to-Play"><a href="#How-to-Play" class="headerlink" title="How to Play"></a>How to Play</h2><p>You follow midnight from Kiritimati, the first place to reach it, to Pago Pago, one of the last. Each city has three parts.</p><ol><li><strong>Ten seconds to link.</strong> Drag through fireworks of the same colour. Lift your finger to change colour. Ten in one line is a Perfect Ten.</li><li><strong>Ten beats to hit.</strong> At midnight the city plays <em>Auld Lang Syne</em>. A ring closes on each firework you kept back. Tap when it lands.</li><li><strong>The city answers.</strong> Sydney’s bridge pours gold into the harbour, London’s wheel spins fire, and lanterns rise over Bangkok.</li></ol><p>Most cities add one rule. In Tokyo, white fireworks join any colour. In Bangkok, lanterns cut your line. In New York there is a ball, and you have to catch it on “one”.</p><p>All ten take about five minutes.</p><p><img src= "/img/loading.gif" data-src="/img/ten-midnights/2-around-the-world.jpg" alt="The globe on the way to midnight five, then Rio and New York"></p><h2 id="Under-the-Hood"><a href="#Under-the-Hood" class="headerlink" title="Under the Hood"></a>Under the Hood</h2><ul><li><strong>The sky is a long exposure.</strong> Every spark is a short streak of light, drawn into a picture that slowly fades. The smoke, the skyline and the water are lit by whatever is burning above them.</li><li><strong>There are no image, font or audio files.</strong> The letters are drawn from single strokes, so the same alphabet can be a neon sign or be written in sparks. The whole game is 49 KB zipped.</li><li><strong>Every city has its own drums.</strong> The tune stays the same, over log drums in Kiritimati, taiko in Tokyo and samba in Rio. All of it is synthesised with Web Audio.</li><li><strong>You can play without telling the colours apart.</strong> Each colour also has its own shape.</li></ul><p>The difficulty was set with automatic players, fast ones and slow ones. Few people have played it yet.</p><h2 id="Credits"><a href="#Credits" class="headerlink" title="Credits"></a>Credits</h2><p>Made for Slapjam #4, a 48-hour game jam with the theme “10 Seconds”. Claude, an AI model by Anthropic, wrote the code, the drawings, the sound and the text. <em>Auld Lang Syne</em> is a traditional tune in the public domain.</p><p>The game is also on <a href="https://zonahu.itch.io/ten-midnights">itch.io</a> and <a href="https://netcade.com/game/ten-midnights">Netcade</a>.</p>]]></content>
+      
+      
+      
+        <tags>
+            
+            <tag> projects </tag>
+            
+            <tag> games </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Wrong for a Reason - A Maths Detective Game</title>
       <link href="/2026/12/25/wrong-for-a-reason/"/>
       <url>/2026/12/25/wrong-for-a-reason/</url>

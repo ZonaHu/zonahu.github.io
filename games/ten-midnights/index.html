@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Ten Midnights</title>
+<meta name="description" content="Chase New Year around the world. Link the fireworks before each city's ten-second countdown runs out, then tap along to set them off.">
+<meta name="theme-color" content="#050812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b1f'/%3E%3Cpath d='M16 4l3.3 8.2 8.7.6-6.7 5.6 2.1 8.5L16 22.2 8.6 26.900l2.1-8.5L4 12.800l8.700-.6z' fill='%23ffd873'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shell.css">
+<style>
+canvas { grid-area: 1 / 1; }
+/* the sky is moved with a transform when it shakes, which would lift it over the overlay */
+#hud { position: relative; z-index: 1; }
+#sorry { grid-area: 1 / 1; color: #fdf3df; font: 18px/1.5 system-ui, sans-serif; padding: 2em; text-align: center; }
+</style>
+<script defer src="/js/traffic-v1.js" referrerpolicy="no-referrer"></script></head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="hud"></canvas>
+<p id="sorry" hidden>This game draws its fireworks with WebGL 2, which this browser has switched off. Please try another browser.</p>
+<script type="module" src="game.js"></script>
+</body>
+</html>
