@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Purriscope • Ten Second Tide</title>
+<style>
+*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#03182d;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}
+canvas{width:100vw;height:auto;max-width:56.25vh;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;max-height:100%;cursor:crosshair;outline:0}
+</style>
+<canvas width="720" height="1280" tabindex="0" aria-label="Purriscope. Tap play. Hold or drag toward pearls. Arrow keys steer, space starts, P pauses, M mutes."></canvas>
+<script>
+'use strict';
+const can=document.querySelector('canvas'),g=can.getContext('2d'),TAU=Math.PI*2,{sin,cos,abs,min,max,hypot}=Math;
+let c=g;
+const sea='#07233b',ink='#10203b',milk='#fff9df',gold='#ffdc52',mint='#84ffe7',pink='#ff5971';
+function clamp(v,a,b){return min(b,max(a,v))}
+function random(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
+function loc(x,y,s=1,r=0){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s)}
+function pop(){c.restore()}
+function paint(f,b,w){if(f){c.fillStyle=f;c.fill()}if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke()}}
+function dot(x,y,r,f,b,w=3,h=r){c.beginPath();c.ellipse(x,y,r,h,0,0,TAU);paint(f,b,w)}
+function line(p,b,w=3){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);paint(null,b,w)}
+function path(d,f,b,w=3){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(b){c.lineWidth=w;c.strokeStyle=b;c.stroke(p)}}
+function box(x,y,w,h,r,f,b,l=3){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}paint(f,b,l)}
+function label(t,x,y,n,f=milk,b=null,w=5,align='center'){
+ c.font='900 '+n+'px "Arial Black", "DejaVu Sans", sans-serif';c.textAlign=align;c.textBaseline='middle';
+ if(b){c.lineWidth=w;c.strokeStyle=b;c.strokeText(t,x,y)}c.fillStyle=f;c.fillText(t,x,y)}
+function grad(y,z,...cols){let a=c.createLinearGradient(0,y,0,z);cols.forEach((v,i)=>a.addColorStop(i/(cols.length-1),v));return a}
+function halo(x,y,r,col){let a=c.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,col);a.addColorStop(1,'transparent');dot(x,y,r,a)}
+function arc(x,y,r,a,d,b,w){c.beginPath();c.arc(x,y,r,a,d);paint(null,b,w)}
+function star(x,y,s,f=milk){loc(x,y,s);path('M0 -1 Q.1 -.1 .76 0 Q.1 .1 0 1 Q-.1 .1 -.76 0 Q-.1 -.1 0 -1',f);pop()}
+function bubble(x,y,r){dot(x,y,r,'#ddffff12','#afffff66',1.7);arc(x,y,r*.72,3.65,4.55,'#fffbdcaa',max(1,r*.15))}
+function fish(x,y,s,col){loc(x,y,s);path('M-20 0 Q-2 -17 23 0 Q-1 17 -20 0 L-34 10 L-32 -10Z',col);pop()}
+function coral(x,y,s,col,seed){
+ let rnd=random(seed);loc(x,y,s);
+ function branch(n,l){let x=(rnd()-.5)*23;line([0,4,x,-l],col,n*4+4);loc(x,-l);if(n>1){for(let d of [-1,1]){loc(0,0,1,d*(.23+rnd()*.58));branch(n-1,l*(.55+rnd()*.32));pop()}}else dot(0,0,5,'#ffffff42');pop()}
+ branch(5,65);pop()}
+let backdrop=document.createElement('canvas');backdrop.width=720;backdrop.height=1280;
+function ocean(k){
+ c=backdrop.getContext('2d');c.lineCap=c.lineJoin='round';let rnd=random(69+k)
+ c.fillStyle=grad(0,1280,['#3fe5d2','#ffd180','#e399bf','#acafff','#70ffea'][k],['#0988a0','#24819a','#4b659d','#3f51a7','#157294'][k],'#124578','#092458','#051a37');c.fillRect(0,0,720,1280);
+ for(let i=0;i<18;i++){let x=rnd()*1000-130;c.beginPath();c.moveTo(x,0);c.lineTo(x+10+rnd()*90,0);c.lineTo(x-410,1180);c.lineTo(x-640,1180);paint(grad(0,940,'#d9ffed1c','#e6ffed00'))}
+ for(let i=0;i<142;i++)dot(rnd()*720,rnd()*116,rnd()*65,'#dcfffd22',null,1,rnd()*6);
+ for(let i=0;i<550;i++)dot(rnd()*720,rnd()*1280,rnd()*2.6,'#d8ffff36')
+ for(let j=0;j<6;j++){let x=rnd()*720,y=rnd()*950+125;for(let i=0;i<7;i++)fish(x+rnd()*192-96,y+rnd()*75,.25+rnd()*.6,'#001e4933')}
+ for(let side of [0,1]){loc(side*720,0);if(side)c.scale(-1,1);
+ for(let i=0;i<14;i++){let x=rnd()*143,y=1100+rnd()*220;loc(x,y,1,-rnd()*.24);path('M0 0 Q-80 -120 0 -260 Q-30 -125 25 0','#105080');pop()}
+ for(let i=0;i<6;i++)dot(i*67,1270+rnd()*120,160,'#0a325c',null,1,230)
+ coral(110,1220,1.25,'#155486',k+17);coral(50,1170,1.05,'#d35578',k+side+9)
+ for(let i=0;i<10;i++){let x=rnd()*140;loc(x,1280,rnd()*.7+.44,rnd()*1.4-.7);path('M0 0 Q-72 -150 0 -270 Q60 -180 0 0',grad(-270,0,'#23bfbb','#063554'));pop()}
+ for(let i=0;i<7;i++)dot(i*60,1240+rnd()*60,116,'#061c39',null,1,85)
+ coral(62,1310,1.03,'#ff8462',12+side)
+ for(let i=0;i<18;i++){let x=rnd()*260,y=1200+rnd()*80;dot(x,y,7+rnd()*14,'#1e647e',null,2,6)}
+ pop()}
+ c=g;c.lineJoin=c.lineCap='round'
+}
+// Original brass cat submarine. The pupils track the player's bearing.
+function cat(x,y,s,a,t,echo=0){
+ loc(x,y,s,sin(a)*.18*(cos(a)<0?-1:1));if(cos(a)<0)c.scale(-1,1)
+ let body=echo?mint:'#ffac31',edge=echo?'#147b9b':ink
+ loc(-71,5,1,sin(t*23)*.25);dot(0,-11,9,body,edge,4,16);dot(0,11,9,body,edge,4,16);dot(0,0,8,milk,edge,4);pop()
+ box(-68,-13,38,36,10,'#dd6830',edge,5);
+ for(let d of [-1,1]){loc(0,0,1,0);c.scale(d,1);path('M13 -43 Q48 -91 53 -64 L56 -16 Z',body,edge,5);path('M27 -47 L46 -63 L47 -35Z','#fc7559');pop()}
+ dot(0,0,63,grad(-61,61,milk,body,body,'#c65524'),edge,6,58)
+ dot(5,-2,52,'#a64b2a',edge,4,48);dot(6,-4,48,grad(-53,42,'#59eff0','#17668c','#103460'),edge,4,44)
+ path('M-31 -3 L-28 -30 Q-26 -34 -11 -22 Q5 -27 20 -22 Q34 -37 36 -30 L40 -5 Q54 35 7 37 Q-38 35 -31 -3',milk,edge,3)
+ path('M-9 -22 Q-5 -3 4 -5 L10 -24 Q2 -25 -9 -22','#ffb137')
+ let blink=(t%3.7<.11);for(let d of [-1,1]){dot(7+d*19,3+sin(a)*3,5,ink,null,0,blink?1:7);dot(7+d*24,14,6,'#ffa296',null,1,3)}
+ path('M1 13 Q5 20 8 14 Q12 20 16 13',null,ink,2.7);dot(8,11,3,ink)
+ arc(6,-4,40,3.6,4.42,'#fffefa99',6);dot(32,-25,6,'#ffffffa0')
+ box(-28,50,58,11,5,body,edge,4);dot(-50,24,6,milk,edge,3);dot(54,21,5,milk,edge,3)
+ path('M-35 37 Q-76 26 -64 50 Q-57 64 -35 47Z',body,edge,4);pop()}
+function pearl(x,y,t,s=1){
+ loc(x,y,s);halo(0,0,58,'#ffe04c9e');dot(0,0,24,'#ffcd3822','#fff69388',2)
+ dot(0,1,17,grad(-17,18,'#fffef5','#fff694','#ffb522'),'#fffaac',3)
+ dot(-5,-5,5,'white');star(17,-16,8+4*sin(t*5));pop()}
+function mine(x,y,t){
+ loc(x,y,1+.045*sin(5*t),.1*sin(t*2));halo(0,0,66,'#ff3c698a')
+ for(let i=0;i<11;i++){loc(0,0,1,i*TAU/11);path('M-9 -25 L0 -44 L9 -25',pink,ink,3);pop()}
+ dot(0,0,31,grad(-30,33,'#ffb283',pink,'#b62162'),ink,4)
+ for(let d of [-1,1]){dot(11*d,-3,7,milk);dot(9*d,-3,4,ink);line([4*d,-9,17*d,-15],ink,5)}
+ dot(0,10,6,ink,null,1,4);pop()}
+
+
+// Each recording stores position at a fixed 120 Hz, including stuns.
+const step=1/120,start=[360,632],names=['Sunlit Shoal','Amber Shelf','Rosewater','Violet Trench','Dawn Lagoon'];
+let mode='title',reef=0,history=[],tape=[],pods=[],hazards=[],particles=[],player,goal,keys={},pointer=false,time=0,tick=0,score=0,total=0,best=0,stun=0,streak=0,lastHit=-180,high=0,muted=false,audio,delay=0,seed=1,record=false,dives=0;
+try{best=Number(localStorage.getItem('Purriscope-high-v1'))||0}catch{}
+function sound(freq,end,len,vol=.06,type='sine'){
+ if(!audio||muted)return;
+ let o=audio.createOscillator(),v=audio.createGain(),a=audio.currentTime;
+ o.type=type;o.frequency.value=freq;o.frequency.exponentialRampToValueAtTime(end,a+len);
+ v.gain.setValueAtTime(.0001,a);v.gain.exponentialRampToValueAtTime(vol,a+.012);v.gain.exponentialRampToValueAtTime(.0001,a+len);
+ o.connect(v);v.connect(audio.destination);o.start();o.stop(a+len+.01)}
+function burst(x,y,f,count,tag){
+ for(let i=0;i<count;i++){let a=Math.random()*TAU,r=40+Math.random()*150;particles.push({x,y,vx:r*cos(a),vy:r*sin(a),ttl:.54,f})}
+ if(tag)particles.push({x,y:y-24,vx:0,vy:-100,ttl:.76,f,tag})}
+function prepare(){
+ history=[];high=0;pods=[];hazards=[];ocean(reef)
+ let rnd=random(seed+reef*657),cells=[]
+ for(let j=0;j<5;j++)for(let i=0;i<4;i++)if(j!==2||i===0||i===3)cells.push([106+i*169,244+193*j])
+ // First shoal always offers two legible sweeping arcs.
+ if(!reef)cells=[[116,265],[350,228],[582,301],[195,440],[543,505],[103,670],[547,739],[142,944],[333,1024],[600,969]]
+ else for(let i=cells.length-1;i>0;i--){let j=Math.floor(rnd()*(i+1));[cells[j],cells[i]]=[cells[i],cells[j]]}
+ pods=cells.slice(0,10+reef*2).map(([x,y])=>({x:x+rnd()*44-22,y:y+rnd()*52-26}))
+ for(let i=0;i<reef+1;i++){let [x,y]=[[350,808],[375,337],[180,542],[534,920],[530,520]][i];hazards.push({x,y,phase:rnd()*TAU})}
+ mode='ready';reset()}
+function reset(){
+ tick=0;player=[...start,-1.57];goal=null;pointer=false;keys={};particles=[];tape=[[...player]];stun=streak=0;lastHit=-180;
+ for(let p of pods){p.got=false;p.marked=history.some(h=>h.some(([x,y])=>hypot(p.x-x,p.y-y)<=52))}}
+function hazard(h,t){return [h.x+sin(h.phase+t*(1.4+.18*reef))*(46+reef*9),h.y+18*cos(t*2+h.phase)]}
+function count(){return pods.filter(p=>p.got).length}
+function finish(){
+ let got=count(),win=got===pods.length;
+ high=max(got,high);delay=time+.32;pointer=false;goal=null;
+ if(win||history.length===2){
+  mode=win?(reef===4?'won':'clear'):'lost'
+  total+=high;score+=high*100+(win?(2-history.length)*200+Math.round((1200-tick)/6):0)
+  if(score>best){record=true;best=score;try{localStorage.setItem('Purriscope-high-v1',best)}catch{}}
+  sound(win?450:270,win?1400:90,.48)
+  if(win)for(let i=0;i<9;i++)burst(60+i*75,240+Math.random()*650,[gold,mint,pink][i%3],20)
+ }else{history.push(tape);mode='again';sound(620,210,.42)}
+}
+function advance(){
+ tick++;let [x,y,a]=player;
+ let dx=Number(!!keys.ArrowRight)-Number(!!keys.ArrowLeft),dy=Number(!!keys.ArrowDown)-Number(!!keys.ArrowUp)
+ let manual=dx||dy
+ if(!manual&&goal){dx=goal[0]-x;dy=goal[1]-y}
+ let l=hypot(dx,dy),speed=(192+reef*8)*step
+ if(stun>0)stun--;
+ if(l>.01&&stun<64){a=Math.atan2(dy,dx);let d=manual?speed:min(speed,l);x+=dx/l*d;y+=dy/l*d}
+ x=clamp(x,34,686);y=clamp(y,177,1082)
+ if(!stun)for(let h of hazards){let [u,v]=hazard(h,tick*step);if(hypot(x-u,y-v)<53){
+  stun=126;burst(x,y,pink,13,'STUNG!');sound(180,48,.24,.05,'triangle');break}}
+ player=[x,y,a];tape.push(player)
+ for(let [i,diver] of [player,...history.map(h=>h[tick])].entries()){
+  for(let p of pods)if(!p.got&&hypot(p.x-diver[0],p.y-diver[1])<=52){
+   p.got=true;streak=tick-lastHit<96?streak+1:1;lastHit=tick;
+   burst(p.x,p.y,i?mint:gold,10,i?'ECHO':streak>1?'×'+streak:'');sound(530+count()*43,930+count()*47,.16)}
+ }
+ if(tick>=1200||count()===pods.length)finish()
+ else if(tick>=840&&tick%120===0)sound(330,260,.11)
+}
+function press(x,y){
+ if(time<delay)return;
+ try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch{}
+ if(y<145&&x>603){muted=!muted;sound(420,750,.12);return}
+ if(mode==='playing'&&x<114&&y<145){pause();return}
+ if(mode==='paused'){if(y>775&&y<892){mode='title';ocean(0);return}mode='playing';prev=performance.now();return}
+ if(mode==='title'||mode==='lost'||mode==='won'){
+  if(y<830||y>1160)return;
+  if(mode!=='lost')seed=Math.floor(Math.random()*1e7)
+  score=total=reef=dives=0;record=false;prepare();sound(280,620,.22);return}
+ if(mode==='clear'){reef++;prepare();return}
+ if(mode==='again'){reset();mode='ready';sound(380,660,.22);return}
+ if(mode==='ready'){mode='playing';prev=performance.now();buffer=0;dives++;sound(240,470,.16)}
+ pointer=true;goal=[x,y]
+}
+function pause(){mode='paused';pointer=false;keys={};goal=null}
+function position(e){let b=can.getBoundingClientRect();return [(e.clientX-b.left)*720/b.width,(e.clientY-b.top)*1280/b.height]}
+can.onpointerdown=e=>{if(e.isPrimary===false)return;e.preventDefault();can.focus({preventScroll:true});try{can.setPointerCapture(e.pointerId)}catch{}press(...position(e))}
+can.onpointermove=e=>{if(pointer&&e.isPrimary!==false)goal=position(e)}
+can.onpointerup=can.onpointercancel=()=>pointer=false
+can.addEventListener('pointerup',()=>{if(audio&&audio.state==='suspended')audio.resume().catch(()=>{})});
+window.onkeydown=e=>{
+ let k=e.key;if(![' ','Enter','p','P','m','M','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))return;e.preventDefault();if(e.repeat)return;
+ if(k.toLowerCase()==='m')press(660,56)
+ else if(k==='Escape'||k.toLowerCase()==='p'){if(mode==='playing')pause();else if(mode==='paused')press(360,480)}
+ else if(k.startsWith('Arrow')){if(mode==='ready')press(...start);keys[k]=true;goal=null}
+ else if(mode!=='playing')press(360,995)}
+window.onkeyup=e=>delete keys[e.key]
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause()})
+window.onblur=()=>{if(mode==='playing')pause()}
+function button(y,s,w=452){
+ loc(360,y);box(-w/2,8,w,102,51,'#e26b28',sea,9);box(-w/2,-3,w,100,50,grad(0,90,'#fff59e',gold,'#ffb72e'),sea,7)
+ line([-w/2+56,8,w/2-56,8],'#fffbca',5)
+ label(s,-18,50,s.length>10?31:34,ink);loc((w-452)/2,0);path('M147 33 L170 48 L147 64 Z',ink,ink,5);pop();pop()}
+function controls(){
+ loc(654,68);dot(0,0,39,'#032443aa','#a2f9fb75',2);path('M-20 -7 L-11 -7 L0 -17 L0 17 L-11 7 L-20 7Z',milk)
+ if(muted){line([7,-7,21,7],pink,4);line([21,-7,7,7],pink,4)}
+ else for(let r of [11,20])arc(0,0,r,-.84,.84,milk,4);pop()}
+function logo(y){
+ loc(360,y,1,-.055);let letters="PURRISCOPE",widths=[71,72,72,72,36,70,71,77,69,66],offset=-338
+ for(let pass=0;pass<2;pass++){offset=-338
+ for(let i=0;i<10;i++){let x=offset+widths[i]/2;loc(x, x*x*.00028,1,x*.0005)
+ c.scale(.92,1.19);if(!pass)label(letters[i],0,8,98,'#eb773b',sea,22)
+ else label(letters[i],0,0,98,grad(-50,43,'#ffffef','#fffbcb','#ffcd58'),sea,8)
+ pop();offset+=widths[i]}}
+ pop()}
+function title(){
+ for(let i=0;i<10;i++){let a=i*TAU/10+time*.11;pearl(360+246*cos(a),568+226*sin(a),time+i,.86)}
+ halo(360,575,345,'#0deedf9a');arc(360,568,224,0,TAU,'#bfffff44',3)
+ for(let i=0;i<60;i++){let a=i*TAU/60;line([360+207*cos(a),568+207*sin(a),360+219*cos(a),568+219*sin(a)],'#acfff785',i%6?2:6)}
+ loc(360,570+sin(time*2)*12,2.52,-.13);cat(0,0,1,.2,time);pop()
+ for(let i=0;i<6;i++)bubble(145-i*12,580-((i*45+time*44)%254),7+i*2)
+ star(530,452,24);star(183,657,18);star(470,391,12)
+ logo(164);label('T E N   S E C O N D   T I D E',360,285,25,milk,sea,6)
+ label('10 seconds. 3 dives. One crew.',360,862,33,milk,sea,6)
+ label('Past dives replay to help you.',360,914,28,mint,sea,5)
+ button(974,'DIVE IN');label(best?'BEST   '+best:'DRAG TO SWIM',360,1149,24,milk,sea,5);controls()
+}
+function hud(){
+ let remain=(1200-tick)/120,urg=remain<=3
+ box(118,28,484,84,42,'#042140dd','#aefbff77',2)
+ loc(65,68);dot(0,0,39,'#032443aa','#a2f9fb75',2)
+ if(mode==='playing'){for(let d of [-1,1])box(d*8-4,-15,8,30,3,milk)}
+ else label('0'+(reef+1),0,1,26);pop()
+ pearl(169,70,time,.8);label(count()+'/'+pods.length,239,71,28)
+ label('DIVE '+(history.length+1)+'/3',499,71,27,mint)
+ dot(360,82,70,sea);arc(360,82,59,0,TAU,'#20516b',9);arc(360,82,59,-TAU/4,-TAU/4+TAU*remain/10,urg?pink:gold,9)
+ label(remain.toFixed(1),360,85,36,urg?'#ff8591':milk)
+ controls()
+}
+function trail(h,end,col,w){
+ c.beginPath();for(let j=0;j<=end;j+=5)c.lineTo(h[j][0],h[j][1]);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function board(){
+ for(let h of history){
+  c.setLineDash([5,13]);trail(h,h.length-1,'#92fff977',4);c.setLineDash([])
+  trail(h,tick,'#69fff887',7)}
+ if(tape.length>1)trail(tape,tick,'#ffed9666',5)
+ for(let p of pods){if(!p.got){pearl(p.x,p.y,time+p.x);if(p.marked){dot(p.x,p.y,31,null,mint,3);dot(p.x+21,p.y+21,12,sea,mint,2);line([p.x+15,p.y+21,p.x+20,p.y+26,p.x+27,p.y+17],mint,3)}}else dot(p.x,p.y,6,'#afffff44')}
+ for(let h of hazards)mine(...hazard(h,tick*step),time)
+ if(goal&&mode==='playing'&&hypot(goal[0]-player[0],goal[1]-player[1])>14){
+ let [x,y]=goal;line([player[0],player[1],x,y],'#fff9ba4a',3);dot(x,y,23+sin(time*8)*4,null,milk,3);star(x,y,10)}
+ for(let h of history){let [x,y,a]=h[tick];c.globalAlpha=.61;cat(x,y,.57,a,time,1);c.globalAlpha=1}
+ let [x,y,a]=player
+ if(mode==='ready'){dot(x,y,61+sin(time*4)*6,null,'#fffaba99',3);star(x+43,y-42,10)}
+ if(stun&&tick%12<5)c.globalAlpha=.55;cat(x,y,.68,a,time);c.globalAlpha=1
+ if(stun>64)for(let k=0;k<3;k++)star(x+36*cos(2.1*k+time*8),y-49+sin(time*6+k)*8,11,gold)
+ hud()
+ box(48,1122,624,116,36,'#031b37ee','#5189a8',2)
+ if(mode==='ready'){
+ label(history.length?'Tap to dive with your echo':'Tap or drag to swim',360,1160,32,gold)
+ label(history.length?'Echoes collect marked pearls for you.':'Grab every pearl. Puffers stun you.',360,1206,24,milk)
+ }else{
+ label('REEF 0'+(reef+1)+'   /   '+names[reef],360,1160,27,mint)
+ label('SCORE  '+(score+(['clear','lost','won'].includes(mode)?0:count()*100)),360,1205,29,milk)}
+}
+function results(){
+ let again=mode==='again',clear=mode==='clear',paused=mode==='paused',won=mode==='won'
+ c.fillStyle='#01132cab';c.fillRect(0,0,720,1280)
+ box(46,240,628,800,54,grad(235,1060,'#125778','#072942','#091f3c'),'#85e6de',4)
+ label('R E E F   0'+(reef+1)+'   /   0 5',360,306,22,mint)
+ label(paused?'Paused':again?'Time loops!':clear?'Reef clear!':won?'Ocean hero!':'Out of air',360,393,66,milk)
+ if(again||clear||won){c.globalAlpha=.58;cat(215,553,.95,0,time,1);cat(505,553,.95,3,time,1);c.globalAlpha=1}
+ cat(360,535+sin(time*3)*6,1.5,0,time)
+ if(paused){button(664,'RESUME');label('QUIT TO TITLE',360,831,27,milk)}
+ else{
+ label(again||clear?count()+' / '+pods.length+' pearls':total+' pearls   •   '+score+' pts',360,689,39,gold)
+ label(again?'Your last swim will repeat.':clear?'All pearls safe. Three fresh dives!':won?'All five reefs rescued!':'Best dive here   '+high+' / '+pods.length,360,767,28,milk)
+ label(again?'Take a different path this time.':clear?'Next up   /   '+names[reef+1]:(record?'NEW BEST   ':'BEST   ')+best,360,820,26,mint)
+ button(893,again?'ADD ECHO':clear?'NEXT REEF':won?'PLAY AGAIN':'ONE MORE TRY',520)}
+}
+function draw(){
+ c.drawImage(backdrop,0,0)
+ for(let i=0;i<28;i++)bubble((i*271)%720+sin(time+i)*16,1280-((i*193+time*(19+i%7*5))%1320),3+i%10)
+ if(mode==='title'){title();return}
+ board()
+ if(!['playing','ready'].includes(mode))results()
+ for(let p of particles){c.globalAlpha=min(1,p.ttl*3);if(p.tag)label(p.tag,p.x,max(167,p.y),24,p.f,sea,5);else star(p.x,p.y,p.ttl*20,p.f);c.globalAlpha=1}
+}
+let prev=null,buffer=0;
+function frame(now){
+ let dt=prev===null?0:max(0,(now-prev)/1000);prev=now;time+=dt
+ if(mode==='playing'){
+  if(dt>.55)pause()
+  else{buffer+=dt;while(buffer>=step&&mode==='playing'){advance();buffer-=step}}
+ }else buffer=0
+ particles=particles.filter(p=>{p.x+=dt*p.vx;p.y+=dt*p.vy;p.ttl-=dt;return p.ttl>0})
+ draw();requestAnimationFrame(frame)}
+ocean(0);requestAnimationFrame(frame)
+</script></html>
